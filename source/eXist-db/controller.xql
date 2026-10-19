@@ -27,6 +27,15 @@ declare variable $exist:root external;
    All API endpoints use RESTXQ for cleaner, annotated routing
    ============================================================ :)
 
+(: Serve data-versions.json from the app root, including requests using the
+   public /api/ prefix. :)
+if ($exist:path = '/data-versions.json') then (
+    response:set-header("Access-Control-Allow-Origin", "*"),
+    <dispatch xmlns="http://exist.sourceforge.net/NS/exist">
+        <cache-control cache="yes"/>
+    </dispatch>
+) else
+
 (: Forward /api/* requests to RESTXQ servlet
    NB: a bare servlet-name forward (<forward servlet="RestXqServlet"/>) does not
    route correctly - RestXqServlet has no <servlet-mapping> of its own, so a

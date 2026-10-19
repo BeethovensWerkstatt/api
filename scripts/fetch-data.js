@@ -184,7 +184,7 @@ function generateDataVersions () {
  * Write data versions to a metadata file
  */
 function writeDataMetadata (versions) {
-  const metadataDir = 'build'
+  const metadataDir = 'source/html'
   const metadataPath = `${metadataDir}/data-versions.json`
   const metadataXmlPath = `${metadataDir}/data-versions.xml`
 
