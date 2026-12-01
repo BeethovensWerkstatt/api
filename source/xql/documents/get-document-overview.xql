@@ -21,6 +21,7 @@ declare namespace output="http://www.w3.org/2010/xslt-xquery-serialization";
 declare namespace range="http://exist-db.org/xquery/range";
 declare namespace ft="http://exist-db.org/xquery/lucene";
 declare namespace local="http://www.beethovens-werkstatt.de";
+declare namespace bw="https://beethovens-werkstatt.de/ns/meiAdditions";
 
 (: set output to JSON:)
 declare option output:method "json";
@@ -422,7 +423,7 @@ declare function local:parseFoliumLike ($elem as element(), $database) as map(*)
 declare function local:iterateFoliumLike ($elem as element(), $database) as map(*)* { 
     let $name := $elem/local-name()
     let $result := 
-      if (not($elem instance of element(mei:bifolium) or $elem instance of element(mei:folium) or $elem instance of element(mei:unknownFoliation)))
+      if (not($elem instance of element(mei:bifolium) or $elem instance of element(mei:folium) or $elem instance of element(mei:unknownFoliation) or $elem instance of element(bw:unknownFoliation)))
       then (
           for $child in $elem/child::mei:*
           return local:iterateFoliumLike($child, $database)
